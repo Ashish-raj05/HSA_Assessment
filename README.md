@@ -20,8 +20,8 @@ npm install
 Create a `.env.local` file:
 
 ```env
-NEXTAUTH_URL= XXXX
-NEXTAUTH_SECRET= XXXX
+NEXTAUTH_URL= XXXXXX
+NEXTAUTH_SECRET= XXXXXX
 NEXT_PUBLIC_API_URL=https://dummyjson.com
 ```
 
