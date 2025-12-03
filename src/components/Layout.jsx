@@ -99,17 +99,25 @@ const Layout = memo(({ children }) => {
           ml: { md: `${DRAWER_WIDTH}px` },
         }}
       >
-        <Toolbar>
+        <Toolbar sx={{ px: { xs: 1, sm: 2 } }}>
           <IconButton
             color="inherit"
             aria-label="open drawer"
             edge="start"
             onClick={handleDrawerToggle}
-            sx={{ mr: 2, display: { md: 'none' } }}
+            sx={{ mr: { xs: 1, sm: 2 }, display: { md: 'none' } }}
           >
             <MenuIcon />
           </IconButton>
-          <Typography variant="h6" noWrap component="div" sx={{ flexGrow: 1 }}>
+          <Typography 
+            variant="h6" 
+            noWrap 
+            component="div" 
+            sx={{ 
+              flexGrow: 1,
+              fontSize: { xs: '1rem', sm: '1.25rem' },
+            }}
+          >
             {menuItems.find((item) => item.path === router.pathname)?.text || 'Dashboard'}
           </Typography>
           {session?.user && (
@@ -167,10 +175,12 @@ const Layout = memo(({ children }) => {
         component="main"
         sx={{
           flexGrow: 1,
-          p: 3,
-          width: { md: `calc(100% - ${DRAWER_WIDTH}px)` },
+          p: { xs: 1.5, sm: 2, md: 3 },
+          width: { xs: '100%', md: `calc(100% - ${DRAWER_WIDTH}px)` },
           minHeight: '100vh',
           bgcolor: 'grey.50',
+          maxWidth: '100vw',
+          overflowX: 'hidden',
         }}
       >
         <Toolbar />

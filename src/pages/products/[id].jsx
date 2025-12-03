@@ -107,13 +107,13 @@ export default function ProductDetail() {
 
   return (
     <Layout>
-      <Container maxWidth="lg" sx={{ mt: 2, mb: 4 }}>
+      <Container maxWidth="lg" sx={{ mt: { xs: 1, sm: 2 }, mb: { xs: 2, sm: 4 }, px: { xs: 1, sm: 3 } }}>
         <Button startIcon={<ArrowBackIcon />} onClick={handleBack} sx={{ mb: 3 }}>
           Back to Products
         </Button>
 
         <Paper sx={{ p: { xs: 2, md: 4 } }}>
-          <Grid container spacing={4}>
+          <Grid container spacing={{ xs: 2, md: 4 }}>
             {/* Image Carousel Section */}
             <Grid item xs={12} md={6}>
               <Box>
@@ -228,7 +228,7 @@ export default function ProductDetail() {
                   size="small"
                   sx={{ mb: 2 }}
                 />
-                <Typography variant="h4" gutterBottom>
+                <Typography variant="h4" gutterBottom sx={{ wordBreak: 'break-word' }}>
                   {product.title}
                 </Typography>
 
@@ -242,7 +242,7 @@ export default function ProductDetail() {
                 <Divider sx={{ my: 2 }} />
 
                 <Box sx={{ mb: 3 }}>
-                  <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 2 }}>
+                  <Box sx={{ display: 'flex', alignItems: 'baseline', gap: { xs: 1, sm: 2 }, flexWrap: 'wrap' }}>
                     <Typography variant="h4" color="primary.main">
                       ${discountedPrice}
                     </Typography>

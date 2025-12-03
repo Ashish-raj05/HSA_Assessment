@@ -90,7 +90,7 @@ export default function UserDetail() {
 
   return (
     <Layout>
-      <Container maxWidth="lg" sx={{ mt: 2, mb: 4 }}>
+      <Container maxWidth="lg" sx={{ mt: { xs: 1, sm: 2 }, mb: { xs: 2, sm: 4 }, px: { xs: 1, sm: 3 } }}>
         <Button
           startIcon={<ArrowBackIcon />}
           onClick={handleBack}
@@ -99,7 +99,7 @@ export default function UserDetail() {
           Back to Users
         </Button>
 
-        <Paper sx={{ p: 4 }}>
+        <Paper sx={{ p: { xs: 2, sm: 3, md: 4 } }}>
           <Box
             sx={{
               display: 'flex',
@@ -131,7 +131,7 @@ export default function UserDetail() {
 
           <Divider sx={{ my: 3 }} />
 
-          <Grid container spacing={3}>
+          <Grid container spacing={{ xs: 2, sm: 3 }}>
             <Grid item xs={12} md={6}>
               <Card variant="outlined">
                 <CardContent>

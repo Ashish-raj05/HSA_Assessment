@@ -91,7 +91,7 @@ export default function Dashboard() {
 
   return (
     <Layout>
-      <Container maxWidth="lg" sx={{ mt: 2, mb: 4 }}>
+      <Container maxWidth="lg" sx={{ mt: { xs: 1, sm: 2 }, mb: { xs: 2, sm: 4 }, px: { xs: 1, sm: 3 } }}>
         <Typography variant="h4" gutterBottom>
           Dashboard
         </Typography>
@@ -99,7 +99,7 @@ export default function Dashboard() {
           Welcome back, {session?.user?.name}!
         </Typography>
 
-        <Grid container spacing={3} sx={{ mt: 2 }}>
+        <Grid container spacing={{ xs: 2, sm: 3 }} sx={{ mt: 2 }}>
           <Grid item xs={12} sm={6} md={4}>
             <StatCard
               title="Users Management"
@@ -125,7 +125,7 @@ export default function Dashboard() {
           </Grid>
         </Grid>
 
-        <Paper sx={{ mt: 4, p: 3 }}>
+        <Paper sx={{ mt: 4, p: { xs: 2, sm: 3 } }}>
           <Typography variant="h6" gutterBottom>
             Quick Start
           </Typography>

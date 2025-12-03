@@ -34,7 +34,18 @@ import useUsersStore from '@/store/usersStore';
 // Memoized UserCard component for mobile view
 const UserCard = memo(({ user, onView }) => {
   return (
-    <Card sx={{ mb: 2 }}>
+    <Card 
+      sx={{ 
+        mb: 2,
+        cursor: 'pointer',
+        transition: 'all 0.2s',
+        '&:hover': {
+          boxShadow: 4,
+          transform: 'translateY(-2px)',
+        },
+      }}
+      onClick={() => onView(user.id)}
+    >
       <CardContent>
         <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
           <Avatar sx={{ mr: 2, bgcolor: 'primary.main' }}>
@@ -48,9 +59,6 @@ const UserCard = memo(({ user, onView }) => {
               {user.email}
             </Typography>
           </Box>
-          <IconButton color="primary" onClick={() => onView(user.id)}>
-            <VisibilityIcon />
-          </IconButton>
         </Box>
         <Grid container spacing={1}>
           <Grid item xs={6}>
@@ -213,7 +221,7 @@ export default function Users() {
 
   return (
     <Layout>
-      <Container maxWidth="lg" sx={{ mt: 2, mb: 4 }}>
+      <Container maxWidth="lg" sx={{ mt: { xs: 1, sm: 2 }, mb: { xs: 2, sm: 4 }, px: { xs: 1, sm: 3 } }}>
         <Typography variant="h4" gutterBottom>
           Users Management
         </Typography>
@@ -262,9 +270,9 @@ export default function Users() {
           </Box>
         ) : (
           // Desktop Table View
-          <Paper>
+          <Paper sx={{ width: '100%', overflowX: 'auto' }}>
             <TableContainer>
-              <Table>
+              <Table sx={{ minWidth: { xs: 300, sm: 650 } }}>
                 <TableHead>
                   <TableRow>
                     <TableCell>

@@ -251,14 +251,14 @@ export default function Products() {
 
   return (
     <Layout>
-      <Container maxWidth="lg" sx={{ mt: 2, mb: 4 }}>
+      <Container maxWidth="lg" sx={{ mt: { xs: 1, sm: 2 }, mb: { xs: 2, sm: 4 }, px: { xs: 1, sm: 3 } }}>
         <Typography variant="h4" gutterBottom>
           Products Management
         </Typography>
 
         {/* Filters Section */}
-        <Paper sx={{ p: 2, mb: 3 }}>
-          <Grid container spacing={2} alignItems="center">
+        <Paper sx={{ p: { xs: 1.5, sm: 2 }, mb: 3 }}>
+          <Grid container spacing={{ xs: 1.5, sm: 2 }} alignItems="center">
             <Grid item xs={12} md={6}>
               <TextField
                 fullWidth
@@ -321,7 +321,7 @@ export default function Products() {
           </Paper>
         ) : (
           <>
-            <Grid container spacing={3}>
+            <Grid container spacing={{ xs: 2, sm: 3 }}>
               {products.map((product) => (
                 <Grid item key={product.id} xs={12} sm={6} md={4} lg={3}>
                   <ProductCard product={product} onView={handleViewProduct} />
